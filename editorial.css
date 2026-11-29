@@ -1,0 +1,297 @@
+/* Portafolio Luis Menacho — edición editorial. Sin iconos decorativos. */
+@font-face {
+  font-family: "Luis Condensed";
+  src: url("assets/fonts/NimbusSansNarrow-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Luis Sans";
+  src: url("assets/fonts/NotoSansDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Luis Sans";
+  src: url("assets/fonts/NotoSansDisplay-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Luis Italic";
+  src: url("assets/fonts/NotoSerifDisplay-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --bg: #f5ede5;
+  --bg-deep: #211425;
+  --panel: #f9f3ee;
+  --panel-light: #f4e3df;
+  --text: #241725;
+  --muted: #6e5968;
+  --line: #cfbfc4;
+  --mint: #c94770;
+  --mint-deep: #a3305b;
+  --gold: #ffc78c;
+  --violet: #84677f;
+  --shadow: none;
+}
+html { scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--text); font: 400 17px/1.65 "Luis Sans", Arial, sans-serif; }
+::selection { background: #f2a0a5; color: #1c1022; }
+.container { max-width: 1360px; padding-inline: clamp(21px, 4vw, 65px); }
+h1, h2, h3 { letter-spacing: -.035em; }
+h2 { font: 700 clamp(3.6rem, 7.8vw, 8rem)/.91 "Luis Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.035em; }
+h2 em { color: #c64d70; font: italic 400 .85em/1 "Luis Italic", Georgia, serif; text-transform: none; letter-spacing: -.07em; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #ed865e; outline-offset: 4px; }
+
+/* Navegación tipo cabecera editorial, sin emblemas, botones ni badges. */
+.site-header { position: sticky; top: 0; z-index: 50; background: #211425; color: #fff3e6; border: 0; backdrop-filter: none; }
+.header-inner { min-height: 78px; gap: 26px; }
+.brand { gap: 13px; }
+.brand-icon { width: auto; height: auto; border: 0; border-right: 1px solid #9a798f; border-radius: 0; background: transparent; box-shadow: none; transform: none; padding-right: 17px; color: #ffc6a2; font: 700 2.1rem/.9 "Luis Condensed", sans-serif; letter-spacing: -.07em; }
+.brand-text strong { color: #fff1e8; font: 700 1rem/1.1 "Luis Sans", sans-serif; letter-spacing: -.035em; }
+.brand-text small { color: #c8aab9; font: 700 .60rem/1.1 "Luis Sans", sans-serif; letter-spacing: .15em; }
+.main-nav { gap: clamp(15px, 2.4vw, 40px); }
+.main-nav a { color: #efe3e6; font-size: .79rem; font-weight: 700; letter-spacing: -.02em; border-bottom: 1px solid transparent; padding: 8px 0; }
+.main-nav a:hover, .main-nav a:focus-visible { color: #ffbda4; border-bottom-color: #ffbda4; }
+.header-cta { padding: 10px 0; border: 0; border-radius: 0; border-bottom: 2px solid #f2a2a7; background: transparent; box-shadow: none; color: #ffe9dd; font-size: .77rem; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; }
+.header-cta:hover { color: #ffc1ad; background: transparent; }
+
+/* Una portada de póster; la imagen hace el trabajo visual. */
+.hero {
+  position: relative;
+  min-height: min(850px, calc(100svh - 78px));
+  padding: clamp(78px, 10vh, 135px) 0 105px;
+  background: linear-gradient(90deg, rgba(24, 8, 34, .64) 0%, rgba(38, 10, 45, .24) 63%, rgba(22, 7, 33, .03) 100%), url("assets/atardecer-tropical.png") center center / cover no-repeat;
+  color: #fff3e7;
+}
+.hero::before { content: none; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 140px; background: linear-gradient(transparent, rgba(34, 9, 42, .39)); pointer-events: none; }
+.hero-grid { display: block; position: relative; }
+.hero-copy { position: relative; z-index: 2; max-width: 1170px; }
+.eyebrow { color: #fff1e8; font-size: .76rem; font-weight: 700; letter-spacing: .15em; gap: 14px; text-shadow: 0 1px 8px #351336; }
+.eyebrow span { color: #ffb890; }
+.hero-pretitle { margin: 38px 0 22px; color: #ffdacb; font: 700 .75rem/1.2 "Luis Sans", sans-serif; letter-spacing: .17em; }
+.hero h1 { margin: 0; max-width: 1110px; color: #fff3e9; font: 700 clamp(5rem, 11.4vw, 12rem)/.76 "Luis Condensed", "Arial Narrow", sans-serif; letter-spacing: -.045em; text-transform: uppercase; text-shadow: 0 5px 24px rgba(24, 4, 33, .3); }
+.hero h1 span { display: block; color: #ffe2d4; font-size: .46em; line-height: 1.21; letter-spacing: .02em; margin: 16px 0 4px; }
+.hero h1 em { display: block; color: #ffd0a3; font: italic 400 .84em/.99 "Luis Italic", Georgia, serif; text-transform: none; letter-spacing: -.075em; margin-top: -3px; }
+.hero-description { color: #fff5ed; font-size: .96rem; font-weight: 700; line-height: 1.55; max-width: 470px; margin: 24px 0 24px; text-shadow: 0 2px 8px #351336; }
+.hero-actions { display: flex; gap: 27px; align-items: center; flex-wrap: wrap; }
+.button { min-height: 40px; padding: 9px 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: transparent; color: #fff1e3; font-size: .83rem; font-weight: 700; box-shadow: none; letter-spacing: .015em; text-transform: none; }
+.button:hover { transform: none; color: #ffd49f; }
+.button-primary { color: #ffd49f; }
+.button-primary:hover, .button-outline:hover { color: #fff; background: transparent; border-color: #fff; }
+.hero-art { position: absolute; z-index: 2; right: 0; bottom: -9px; width: auto; height: auto; min-height: auto; transform: none; pointer-events: none; }
+.hero-art span { display: block; border-left: 2px solid #ffcfad; padding-left: 15px; font: 700 .8rem/1.4 "Luis Sans", sans-serif; letter-spacing: .11em; text-align: left; color: #ffe5d6; }
+
+/* Datos del curso como colofón tipográfico. */
+.overview { position: relative; z-index: 4; margin-top: 0; padding-top: 27px; padding-bottom: 25px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; filter: none; border-bottom: 1px solid #cdb9c2; }
+.overview-card { background: none; color: #261725; border: 0; border-right: 1px solid #d7c6cc; border-radius: 0; min-height: 94px; padding: 0 25px; align-items: flex-start; }
+.overview-card:first-child { padding-left: 0; border-radius: 0; }
+.overview-card:last-child { border-right: 0; border-radius: 0; }
+.stat-value { color: #2b1a29; font: 700 3.8rem/.96 "Luis Condensed", sans-serif; letter-spacing: -.06em; }
+.stat-small { color: #625160; font: 400 1.1rem/1 "Luis Sans", sans-serif; }
+.stat-label { margin-top: 9px; color: #76616b; font-size: .67rem; font-weight: 700; letter-spacing: .11em; }
+
+/* Secciones alternadas como páginas de una revista. */
+.section { padding: clamp(86px, 10vw, 145px) 0; }
+.section-number, .reflection-kicker { color: #b74c69; font-size: .74rem; font-weight: 700; letter-spacing: .13em; }
+.section-heading h2 { margin: 20px 0 22px; }
+.section-heading > p, .course-grid > div > p, .materials-header p, .learning-heading p { font-size: 1.04rem; line-height: 1.8; }
+.intro-section { background: #f5ede5; }
+.intro-grid { grid-template-columns: .92fr 1.08fr; gap: clamp(45px, 7vw, 125px); align-items: start; }
+.intro-section h2 { color: #291b2a; }
+.intro-section .section-heading > p { color: #665560; }
+.profile-card { border: 0; border-top: 3px solid #3c2537; border-radius: 0; padding: 26px 0 0; background: transparent; color: #271824; box-shadow: none; }
+.profile-topline { margin-bottom: 22px; }
+.profile-badge { padding: 0; border: 0; border-radius: 0; color: #b74c69; font-size: .72rem; font-weight: 700; letter-spacing: .11em; }
+.profile-card h3 { font: 700 clamp(2rem, 3.2vw, 3rem)/1.1 "Luis Sans", sans-serif; color: #281926; }
+.profile-card > p, .profile-intention p { color: #685763; font-size: .93rem; }
+.profile-facts { border-top: 1px solid #c9b8c2; border-bottom: 1px solid #c9b8c2; }
+.profile-facts > div { grid-template-columns: minmax(100px, 130px) 1fr; padding: 13px 0; }
+.profile-facts span { color: #8b717f; }
+.profile-facts strong { color: #2d1b2b; font-weight: 700; }
+.profile-intention strong { color: #b34c70; }
+.course-section { background: #241626; color: #fff2e8; border: 0; }
+.course-section h2 { color: #fff1e5; }
+.course-section h2 em { color: #f0a3a0; }
+.course-section .section-number { color: #ed9ca4; }
+.course-grid { grid-template-columns: 1fr .9fr; gap: clamp(50px, 8vw, 140px); }
+.course-grid > div > p { color: #d1bdc9; }
+.course-topics { border-top: 2px solid #d198a9; }
+.topic { border-bottom: 1px solid #5b3d56; padding: 30px 0; }
+.topic:first-child { padding-top: 30px; }
+.topic strong { font: 700 clamp(1.4rem, 2vw, 1.95rem)/1.2 "Luis Sans", sans-serif; color: #ffe7dd; letter-spacing: -.035em; }
+.topic p { color: #c5adbe; font-size: .95rem; line-height: 1.7; }
+
+/* Fichero real: portadas de las entregas, no pictogramas de plantilla. */
+.evidence-section { background: #faf6f0; }
+.evidence-heading { max-width: 940px; margin-bottom: 56px; }
+.evidence-section h2 { color: #281927; }
+.evidence-heading > p { color: #6b5b65; }
+.filter-panel { border: 0; border-top: 2px solid #2d1d2d; border-radius: 0; background: transparent; box-shadow: none; padding: 24px 0 28px; margin-bottom: 29px; }
+.filter-topline { margin-bottom: 18px; }
+.searchbox { border: 0; border-bottom: 1px solid #bbaaaf; border-radius: 0; background: transparent; width: min(100%, 490px); padding: 0; }
+.searchbox input { color: #2b1b2b; font-size: 1rem; }
+.searchbox input::placeholder { color: #887782; }
+.searchbox:focus-within { border-color: #d4566e; }
+.result-count { color: #786a75; font-size: .84rem; font-weight: 700; }
+.filter-list { gap: 20px; }
+.filter-chip { padding: 5px 0; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: #776674; font-size: .79rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.filter-chip:hover { background: transparent; color: #a74464; }
+.filter-chip[aria-pressed="true"] { background: transparent; color: #2e1c2c; border-bottom-color: #c64f70; }
+.activities-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 56px 38px; }
+.activity-card { display: flex; flex-direction: column; min-width: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; padding: 0; }
+.activity-card:hover { transform: none; border: 0; box-shadow: none; }
+.card-visual { position: relative; flex-shrink: 0; height: auto; aspect-ratio: 1.72; border-radius: 0; overflow: hidden; display: block; background: #bc7f82; isolation: isolate; }
+.card-visual::before { content: ""; position: absolute; inset: 0; width: auto; height: auto; border: 0; border-radius: 0; background: repeating-linear-gradient(-25deg, transparent 0 60px, rgba(255,255,255,.045) 60px 61px); z-index: 1; }
+.card-visual::after { content: ""; position: absolute; inset: 0; width: auto; height: auto; border: 0; border-radius: 0; background: linear-gradient(transparent 73%, rgba(26,10,29,.26)); z-index: 2; }
+.activity-card[data-kind="parciales"] .card-visual { background: #cb5970; }
+.activity-card[data-kind="talleres"] .card-visual { background: #846b80; }
+.activity-card[data-kind="laboratorios"] .card-visual { background: #d1876e; }
+.activity-card[data-kind="asignaciones"] .card-visual { background: #c0a3a4; }
+.activity-card[data-kind="investigaciones"] .card-visual { background: #8d7d8f; }
+.activity-card[data-kind="presentaciones"] .card-visual { background: #596a76; }
+.cover-frame { position: absolute; width: 44%; height: 122%; top: 47%; left: 50%; transform: translate(-50%,-50%) rotate(-9deg); background: #fff; box-shadow: 15px 21px 36px rgba(36,14,30,.30); z-index: 2; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: transform .45s ease; }
+.activity-card:nth-child(even) .cover-frame { transform: translate(-50%,-50%) rotate(7deg); }
+.activity-card:hover .cover-frame { transform: translate(-50%,-50%) rotate(-3deg) scale(1.04); }
+.activity-card:nth-child(even):hover .cover-frame { transform: translate(-50%,-50%) rotate(2deg) scale(1.04); }
+.cover-frame img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.cover-wordmark { color: #261823; text-align: center; font: 700 clamp(1.2rem, 2.5vw, 2rem)/1 "Luis Condensed", sans-serif; letter-spacing: -.03em; }
+.card-visual .card-id { position: absolute; bottom: 17px; left: 21px; z-index: 4; color: #fff8f0; background: transparent; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-shadow: 0 1px 6px rgba(36,12,27,.65); }
+.card-body { padding: 23px 0 0; flex: 1; }
+.card-topline { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+.card-type { color: #b74766; font-size: .75rem; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; }
+.card-week { position: static; color: #83707d; background: none; border-radius: 0; padding: 0; font-size: .75rem; text-align: right; max-width: 50%; }
+.card-body h3 { margin: 17px 0 12px; color: #2b1a29; font: 700 clamp(1.5rem, 2.5vw, 2.3rem)/1.19 "Luis Sans", sans-serif; letter-spacing: -.055em; text-transform: none; }
+.card-body p { margin: 0 0 22px; color: #6a5964; font-size: .96rem; line-height: 1.72; }
+.card-footer { padding: 17px 0 0; margin-top: auto; border-top: 1px solid #c8bac2; }
+.attachment-count { color: #8b7b85; font-size: .78rem; }
+.card-open { color: #a43d5d; font-size: .85rem; font-weight: 700; text-transform: none; letter-spacing: 0; border-bottom: 1px solid #a43d5d; }
+.card-open:hover { color: #782546; text-decoration: none; border-bottom-color: #782546; }
+.activity-card:first-child { grid-column: span 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 42px; align-items: center; border-bottom: 1px solid #c8b5be; padding-bottom: 42px; }
+.activity-card:first-child .card-visual { aspect-ratio: 1.43; }
+.activity-card:first-child .cover-frame { width: 69%; height: 80%; top: 50%; transform: translate(-50%,-50%) rotate(-4deg); }
+.activity-card:first-child .card-body { padding: 0; }
+.activity-card:first-child .card-body h3 { font: 700 clamp(2.6rem, 5.5vw, 5.2rem)/.98 "Luis Condensed", sans-serif; text-transform: uppercase; letter-spacing: -.03em; }
+.empty-state { border: 1px solid #c8b5be; border-radius: 0; color: #685260; }
+
+/* Índice de documentos, sin iconos ni cajas repetidas. */
+.materials-section { background: #291927; color: #f7eae5; border: 0; }
+.materials-section h2 { color: #fff1ea; }
+.materials-section h2 em { color: #ed9b9c; }
+.materials-section .section-number { color: #ef99aa; }
+.materials-header { align-items: end; margin-bottom: 52px; }
+.materials-header p { color: #cdb8c5; }
+.material-counter { color: #caaab9; border: 0; border-radius: 0; border-bottom: 1px solid #896276; padding: 5px 0; font-size: .82rem; }
+.materials-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 44px; }
+.material-item { display: flex; align-items: center; gap: 17px; padding: 22px 0; background: transparent; border: 0; border-top: 1px solid #694757; border-radius: 0; }
+.material-item:hover { background: transparent; border-color: #c78ca2; }
+.material-kind { color: #e29caf; width: 36px; flex: 0 0 36px; font: 700 .67rem/1 "Luis Sans", sans-serif; letter-spacing: .08em; }
+.material-main strong { color: #f9ede7; font-size: .94rem; font-weight: 700; }
+.material-main span { color: #bda8b6; font-size: .78rem; }
+.material-link { color: #efb2b1; background: transparent; border: 0; border-bottom: 1px solid #efb2b1; border-radius: 0; padding: 3px 0; font-size: .81rem; font-weight: 700; text-transform: none; }
+.material-link:hover { color: #fff2d8; background: transparent; }
+
+/* Reflexión limpia, sin emojis ni tarjetas de iconos. */
+.learning-section { background: #efd7cf; color: #281a26; }
+.learning-section h2 { color: #2a1928; }
+.learning-section h2 em { color: #b34368; }
+.learning-heading { max-width: 900px; margin-bottom: 62px; }
+.learning-heading p { color: #765e68; }
+.learning-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 35px; }
+.learning-cards article { min-height: 0; border: 0; border-top: 2px solid #7e4a62; border-radius: 0; background: transparent; box-shadow: none; padding: 25px 0 20px; }
+.learning-cards h3 { font: 700 clamp(1.25rem, 2vw, 1.8rem)/1.18 "Luis Sans", sans-serif; color: #291927; letter-spacing: -.045em; }
+.learning-cards p { font-size: .95rem; color: #725764; line-height: 1.75; }
+.reflection-card { display: grid; grid-template-columns: .75fr 1.25fr; gap: 55px; margin-top: 90px; padding: 50px 0 0; border: 0; border-top: 2px solid #7e4a62; border-radius: 0; box-shadow: none; background: transparent; }
+.reflection-kicker { color: #a13d61; }
+.reflection-card h3 { color: #2b1928; font: italic 400 clamp(2.8rem, 4.6vw, 5.4rem)/1.08 "Luis Italic", Georgia, serif; letter-spacing: -.065em; text-transform: none; margin-top: 13px; }
+.reflection-card p { color: #614956; font-size: 1.01rem; line-height: 1.85; }
+.footer { background: #1f1423; color: #f2e7e1; border: 0; padding: 42px 0; }
+.footer strong { color: #fff1e6; }
+.footer .footer-dot { color: #efb3a6; }
+.footer p, .footer-inner > div:last-child { color: #bda6b7; }
+
+/* Detalle del trabajo: como ficha de archivo, no como panel de aplicación. */
+.activity-dialog { background: #faf5ef; color: #2b1a28; border: 0; border-radius: 0; box-shadow: 0 28px 90px rgba(17,3,22,.55); }
+.activity-dialog::backdrop { background: rgba(18,8,25,.8); }
+.dialog-close { position: absolute; float: none; top: 18px; right: 18px; border: 1px solid #d7bbc5; background: #fff6ec; border-radius: 0; color: #281725; }
+.dialog-hero { background: #351f34; color: #fff0e8; border-bottom: 0; clear: none; padding-top: 58px; }
+.dialog-category { color: #e8adb6; }
+.dialog-hero h2 { color: #fff0e8; font-size: clamp(2.6rem, 6vw, 5rem); }
+.dialog-hero p { color: #e3cad7; }
+.dialog-main p { color: #625261; }
+.dialog-subheading { color: #a74667; }
+.resource-group strong { color: #2a1928; }
+.resource { background: transparent; border: 0; border-bottom: 1px solid #d2c1c4; border-radius: 0; padding: 13px 0; }
+.resource-kind { min-width: 35px; font: 700 .65rem/1 "Luis Sans", sans-serif; letter-spacing: .06em; color: #b44b6c; }
+.resource-name { color: #3a2836; }
+.resource-action { background: transparent; color: #a64063; border: 0; border-bottom: 1px solid #a64063; padding: 3px 0; border-radius: 0; }
+.resource-action:hover { color: #662544; background: transparent; }
+.media-preview img, .media-preview video { border-radius: 0; }
+.media-caption { color: #806a77 !important; }
+
+@media (max-width: 1080px) {
+  .hero h1 { font-size: clamp(5.2rem, 11.5vw, 9.2rem); }
+  .main-nav { gap: 18px; }
+  .intro-grid, .course-grid { gap: 50px; }
+}
+@media (max-width: 790px) {
+  .container { padding-inline: 25px; }
+  .site-header .header-inner { min-height: 70px; }
+  .main-nav { display: none; }
+  .hero { min-height: 710px; padding: 82px 0 130px; background-position: 62% center; }
+  .hero h1 { font-size: clamp(5.4rem, 13.5vw, 7.6rem); }
+  .hero-art { right: 4px; bottom: -47px; }
+  .overview { grid-template-columns: repeat(2,1fr); gap: 17px 0; }
+  .overview-card:nth-child(2) { border-right: 0; }
+  .overview-card:nth-child(3) { padding-left: 0; }
+  .intro-grid, .course-grid, .reflection-card { grid-template-columns: 1fr; gap: 50px; }
+  .section { padding: 88px 0; }
+  .materials-header { flex-direction: column; align-items: start; }
+}
+@media (max-width: 650px) {
+  .container { padding-inline: 20px; }
+  .brand-icon { font-size: 1.7rem; padding-right: 11px; }
+  .brand-text strong { font-size: .92rem; }
+  .brand-text small { font-size: .54rem; }
+  .header-cta { font-size: .72rem; }
+  .hero { min-height: 670px; padding: 69px 0 126px; background-position: 61% center; }
+  .hero-pretitle { font-size: .65rem; margin: 34px 0 27px; }
+  .hero h1 { font-size: clamp(3.8rem, 14.5vw, 5.3rem); line-height: .78; }
+  .hero h1 span { font-size: .37em; letter-spacing: .01em; margin: 19px 0 3px; }
+  .hero h1 em { font-size: .75em; }
+  .hero-description { font-size: .85rem; margin: 28px 0 22px; }
+  .hero-actions { gap: 20px; }
+  .hero-art { bottom: -75px; }
+  .hero-art span { font-size: .65rem; }
+  .overview { padding-top: 27px; }
+  .overview-card { min-height: 84px; padding: 0 12px; }
+  .stat-value { font-size: 3.05rem; }
+  h2 { font-size: clamp(3.5rem, 15vw, 5.4rem); }
+  .section { padding: 72px 0; }
+  .profile-facts > div { grid-template-columns: 1fr; gap: 3px; }
+  .filter-topline { flex-direction: column; align-items: stretch; }
+  .result-count { align-self: flex-end; }
+  .filter-list { gap: 12px 18px; }
+  .activities-grid { grid-template-columns: 1fr; gap: 42px; }
+  .activity-card:first-child { grid-column: 1; display: flex; gap: 0; padding-bottom: 0; border-bottom: 0; }
+  .activity-card:first-child .card-visual { aspect-ratio: 1.72; }
+  .activity-card:first-child .card-body { padding-top: 23px; }
+  .activity-card:first-child .card-body h3 { font: 700 1.9rem/1.16 "Luis Sans", sans-serif; text-transform: none; letter-spacing: -.045em; }
+  .card-body h3 { font-size: 1.72rem; }
+  .card-topline { gap: 9px; }
+  .materials-grid, .learning-cards { grid-template-columns: 1fr; }
+  .reflection-card { margin-top: 45px; padding-top: 35px; }
+  .reflection-card h3 { font-size: 3.2rem; }
+  .footer-inner { align-items: flex-start; flex-direction: column; }
+  .footer-inner > div:last-child { text-align: left; }
+  .dialog-hero { padding: 32px 23px; }
+  .dialog-main { padding: 26px 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
