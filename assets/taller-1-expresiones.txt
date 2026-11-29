@@ -1,0 +1,7 @@
+Nombre: LUIS ALBERTO MENACHO NAVARRO
+
+Expresión regular correo:
+^(?![\w.%+-]+@cyber123(?:\.|$))[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}$
+
+Expresión regular cédula:
+^(?:(?:[1-9]|1[0-3])-\d{1,4}-\d{1,5}|PE-\d{1,4}-\d{1,5}|E-\d{1,4}-\d{1,6}|N-\d{1,4}-\d{1,4}|(?:[1-9]|1[0-3])(?:AV|PI)-\d{1,4}-\d{1,5})$
